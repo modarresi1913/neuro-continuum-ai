@@ -1,0 +1,32 @@
+%% Neuro-Continuum — State Estimation
+flowchart LR
+    subgraph Inputs
+        T["Typing signals<br/>speed, backspace, pause,<br/>correction, burstiness"]
+        I["Interaction signals<br/>message_length, latency,<br/>repeated_q, revision_rate"]
+        W["Optional wearable<br/>HR, HRV, sleep, activity<br/>(contextual only)"]
+    end
+
+    Obs["Observation vector X_t<br/>(13 channels, with missingness mask)"]
+
+    subgraph Filter["Bayesian state-space filter"]
+        direction TB
+        Predict["Predict step<br/>S_t ~ N(S_{t-1}, Q)"]
+        Update["Update step<br/>Kalman gain K = Prior_var / (Prior_var + R)"]
+        Smooth["Temporal smoothing<br/>(low-pass on estimate)"]
+        Conf["Confidence calibration<br/>(1 - normalised posterior var)<br/>× observation coverage"]
+    end
+
+    S["Latent state S_t<br/>(cognitive_load, arousal, friction,<br/>uncertainty, complexity, confidence)"]
+
+    T --> Obs
+    I --> Obs
+    W --> Obs
+    Obs --> Predict
+    Predict --> Update
+    Update --> Smooth
+    Smooth --> Conf
+    Conf --> S
+
+    Note["NOTE: S_t is a behavioural proxy.<br/>Not a measurement of brain activity,<br/>hormones, or any medical variable."]:::note
+
+    classDef note fill:#ffe8e8,stroke:#b81b1b,color:#000,font-style:italic

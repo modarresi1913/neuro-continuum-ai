@@ -1,0 +1,37 @@
+%% Neuro-Continuum — System Architecture
+flowchart TB
+    subgraph Local["Local device (privacy boundary)"]
+        direction TB
+        Raw["Raw interaction signals<br/>(typing, messages, optional wearable)"]
+        FE["Feature Engine<br/>(normalisation, [0,1] channels)"]
+        SE["State Estimator<br/>(Bayesian state-space filter)"]
+        Mem["Longitudinal Memory<br/>(abstract patterns only)"]
+        PB["Privacy Boundary<br/>(enforces data minimisation)"]
+
+        Raw --> FE
+        FE --> SE
+        SE --> Mem
+        FE -.->|features only| PB
+        SE -.->|latent state only| PB
+    end
+
+    subgraph Central["Policy layer (may be local or remote)"]
+        direction TB
+        Router["Context Router<br/>(uncertainty-aware mode selection)"]
+        Experts["Mixture-of-Experts Policy Layer<br/>(Deep / LowLoad / Structured / Clarification / Safety / Neutral)"]
+        Objective["Policy Objective<br/>argmax Utility - λ₁·CogLoad - λ₂·Risk - λ₃·Uncertainty"]
+        Safety["Safety Guard<br/>(5 rules: no determinism, no diagnosis,<br/>no profiling, no manipulation, preserve agency)"]
+        Resp["Generated Response +<br/>Transparency Note"]
+    end
+
+    PB -->|latent state + context| Router
+    Router --> Experts
+    Experts --> Objective
+    Objective --> Safety
+    Safety --> Resp
+    Resp -.->|feedback| Mem
+
+    classDef local fill:#e8f4f8,stroke:#1f6f8b,color:#000
+    classDef central fill:#fff4e8,stroke:#b8651b,color:#000
+    class Raw,FE,SE,Mem,PB local
+    class Router,Experts,Objective,Safety,Resp central

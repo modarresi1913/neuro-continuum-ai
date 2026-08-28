@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use Neuro-Continuum in your research, please cite it as below."
+title: "Neuro-Continuum: An Experimental Architecture for Context-Adaptive AI"
+abstract: >-
+  Neuro-Continuum is an experimental architecture for context-adaptive AI
+  that estimates probabilistic interaction states from observable signals
+  and dynamically selects safer, more useful response policies. The
+  architecture enforces a privacy boundary, a safety guard with five
+  non-negotiable rules, and user-controlled overrides. The repository
+  contains a modular Python implementation, a Bayesian state-space
+  estimator, a context router, a mixture-of-experts policy layer, a
+  synthetic data generator, experiments, benchmarks, and an interactive
+  Streamlit demo.
+authors:
+  - alias: "Neuro-Continuum Contributors"
+type: software
+version: "0.1.0"
+date-released: "2026-08-29"
+license: Apache-2.0
+repository-code: "https://github.com/neuro-continuum/neuro-continuum"
+keywords:
+  - artificial-intelligence
+  - computational-neuroscience
+  - human-ai-interaction
+  - adaptive-ai
+  - mixture-of-experts
+  - bayesian-inference
+  - state-space-models
+  - privacy-preserving-ai
+  - federated-learning
+  - responsible-ai
+  - uncertainty
+  - personalization

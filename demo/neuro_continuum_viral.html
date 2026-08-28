@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neuro-Continuum — From Stateless AI to Context-Aware Intelligence</title>
+<meta name="description" content="An experimental architecture for context-adaptive AI that estimates probabilistic interaction states and dynamically selects safer, more useful response policies." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ==========================================================================
+   Neuro-Continuum — viral standalone demo
+   Dark / futuristic / glassmorphic / neon
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #060912;
+  --bg-2: #0a0f1f;
+  --surface: rgba(20, 27, 45, 0.55);
+  --surface-2: rgba(28, 36, 58, 0.65);
+  --border: rgba(120, 140, 200, 0.18);
+  --border-glow: rgba(0, 240, 255, 0.35);
+  --text: #e8ecf3;
+  --text-dim: #8892b0;
+  --text-mute: #5a6580;
+  --cyan: #00f0ff;
+  --magenta: #ff00ea;
+  --green: #00ff9d;
+  --amber: #ffaa00;
+  --red: #ff3366;
+  --violet: #7c5cff;
+  --shadow-glow: 0 0 40px rgba(0, 240, 255, 0.15);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated background grid + glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(0, 240, 255, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 30%, rgba(255, 0, 234, 0.08), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(124, 92, 255, 0.07), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  z-index: -2;
+  pointer-events: none;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120, 140, 200, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 140, 200, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 30%, transparent 80%);
+  z-index: -1;
+  pointer-events: none;
+  animation: gridDrift 60s linear infinite;
+}
+@keyframes gridDrift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 56px 56px, 56px 56px; }
+}
+
+/* =========================== Hero =========================== */
+.hero {
+  text-align: center;
+  padding: 96px 24px 56px;
+  position: relative;
+}
+.hero .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero .badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin-bottom: 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #a0b0d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero h1 .accent {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--magenta) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero .tagline {
+  font-size: clamp(16px, 2.2vw, 22px);
+  color: var(--text-dim);
+  max-width: 640px;
+  margin: 0 auto 32px;
+  font-weight: 400;
+}
+.hero .principles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+}
+.hero .principles span {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.hero .principles span b { color: var(--cyan); font-weight: 500; }
+
+/* =========================== Layout =========================== */
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 24px 80px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+}
+@media (max-width: 1024px) {
+  .app { grid-template-columns: 1fr; }
+}
+
+/* Glass card base */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-glow), transparent);
+  opacity: 0.5;
+}
+.card h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card h2::before {
+  content: "";
+  width: 3px; height: 14px;
+  background: var(--cyan);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+/* =========================== Controls panel =========================== */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  position: sticky;
+  top: 24px;
+  padding-right: 4px;
+}
+.controls::-webkit-scrollbar { width: 6px; }
+.controls::-webkit-scrollbar-track { background: transparent; }
+.controls::-webkit-scrollbar-thumb { background: rgba(120, 140, 200, 0.2); border-radius: 3px; }
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin: 4px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.slider-row {
+  margin-bottom: 14px;
+}
+.slider-row .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.slider-row .label {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+.slider-row .value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  font-weight: 500;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(120, 140, 200, 0.15);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.1); }
+input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: none;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  cursor: grab;
+}
+
+/* Toggle */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input { display: none; }
+.toggle .track {
+  width: 36px; height: 20px;
+  background: rgba(120, 140, 200, 0.2);
+  border-radius: 10px;
+  position: relative;
+  transition: background 0.2s ease;
+}
+.toggle .track::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 16px; height: 16px;
+  background: var(--text-dim);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+.toggle input:checked + .track {
+  background: rgba(0, 240, 255, 0.3);
+}
+.toggle input:checked + .track::after {
+  left: 18px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+.toggle .label { font-size: 13px; color: var(--text); }
+
+/* Override buttons */
+.overrides {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.override-btn {
+  padding: 8px 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.override-btn:hover {
+  border-color: var(--border-glow);
+  color: var(--text);
+}
+.override-btn.active {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn {
+  flex: 1;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover { border-color: var(--border-glow); background: rgba(0, 240, 255, 0.05); }
+.btn.primary {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(255, 0, 234, 0.15));
+  border-color: rgba(0, 240, 255, 0.4);
+  color: var(--cyan);
+}
+.btn.primary:hover {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(255, 0, 234, 0.25));
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+}
+
+/* =========================== Visualization panel =========================== */
+.viz {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Gauges grid */
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 640px) {
+  .gauges { grid-template-columns: repeat(2, 1fr); }
+}
+.gauge {
+  text-align: center;
+  padding: 16px 8px;
+}
+.gauge svg { display: block; margin: 0 auto; }
+.gauge .name {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+  font-weight: 500;
+}
+.gauge .val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.gauge .var {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-mute);
+  margin-top: 2px;
+}
+.gauge .var::before { content: "± "; }
+
+/* Router card */
+.router-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .router-card { grid-template-columns: 1fr; text-align: center; }
+}
+.mode-badge {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.2;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mode-badge::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px dashed currentColor;
+  opacity: 0.3;
+  animation: spin 20s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.mode-badge.neutral { color: var(--text-dim); background: rgba(120, 140, 200, 0.08); border: 1px solid rgba(120, 140, 200, 0.3); }
+.mode-badge.deep_reasoning { color: var(--cyan); background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.4); box-shadow: 0 0 30px rgba(0, 240, 255, 0.2); }
+.mode-badge.low_cognitive_load { color: var(--green); background: rgba(0, 255, 157, 0.08); border: 1px solid rgba(0, 255, 157, 0.4); box-shadow: 0 0 30px rgba(0, 255, 157, 0.2); }
+.mode-badge.structured_assistance { color: var(--violet); background: rgba(124, 92, 255, 0.08); border: 1px solid rgba(124, 92, 255, 0.4); box-shadow: 0 0 30px rgba(124, 92, 255, 0.2); }
+.mode-badge.clarification { color: var(--amber); background: rgba(255, 170, 0, 0.08); border: 1px solid rgba(255, 170, 0, 0.4); box-shadow: 0 0 30px rgba(255, 170, 0, 0.2); }
+.mode-badge.safety_caution { color: var(--red); background: rgba(255, 51, 102, 0.08); border: 1px solid rgba(255, 51, 102, 0.4); box-shadow: 0 0 30px rgba(255, 51, 102, 0.2); }
+
+.router-info .reason {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.router-info .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-mute);
+  margin-top: 8px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.router-info .meta span b { color: var(--text-dim); font-weight: 500; }
+
+.objective-meter {
+  text-align: center;
+  min-width: 100px;
+}
+.objective-meter .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.objective-meter .value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 4px;
+}
+
+/* Mode scores */
+.mode-scores {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.mode-scores .title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 10px;
+}
+.mode-scores .row {
+  display: grid;
+  grid-template-columns: 160px 1fr 50px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+.mode-scores .row .name { color: var(--text-dim); }
+.mode-scores .row .bar {
+  height: 4px;
+  background: rgba(120, 140, 200, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mode-scores .row .bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.mode-scores .row .num { color: var(--text); text-align: right; }
+.mode-scores .row.winner .name { color: var(--cyan); }
+.mode-scores .row.winner .bar .fill { box-shadow: 0 0 8px var(--cyan); }
+
+/* Response card */
+.response-card .prompt-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.response-card .prompt-input:focus { border-color: var(--border-glow); }
+
+.response-output {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  min-height: 180px;
+  white-space: pre-wrap;
+  position: relative;
+}
+.response-output .cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--cyan);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.response-output .adaptation-note {
+  display: block;
+  font-style: italic;
+  color: var(--cyan);
+  font-size: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.transparency {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 170, 0, 0.05);
+  border: 1px solid rgba(255, 170, 0, 0.2);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--amber);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.transparency .icon {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 10px;
+  margin-top: 1px;
+}
+.transparency b { color: var(--amber); font-weight: 600; }
+
+/* Safety badge */
+.safety-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+.safety-status.pass {
+  background: rgba(0, 255, 157, 0.08);
+  border: 1px solid rgba(0, 255, 157, 0.3);
+  color: var(--green);
+}
+.safety-status.fail {
+  background: rgba(255, 51, 102, 0.08);
+  border: 1px solid rgba(255, 51, 102, 0.3);
+  color: var(--red);
+}
+.safety-status .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 12px;
+  color: var(--text-mute);
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+.footer a { color: var(--cyan); text-decoration: none; }
+.footer .row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.footer .row span { font-family: 'JetBrains Mono', monospace; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--surface-2);
+  border: 1px solid var(--border-glow);
+  backdrop-filter: blur(20px);
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 13px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast .icon { color: var(--green); }
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================== HERO =========================== -->
+<header class="hero">
+  <div class="badge"><span class="dot"></span> Research Prototype · v0.1.0</div>
+  <h1>Neuro-<span class="accent">Continuum</span></h1>
+  <p class="tagline">From stateless AI to context-aware intelligence — an experimental architecture that estimates probabilistic interaction states and dynamically selects safer, more useful response policies.</p>
+  <div class="principles">
+    <span><b>Adaptation</b> ≠ Diagnosis</span>
+    <span><b>Personalization</b> ≠ Determinism</span>
+    <span><b>Context</b> → Policy, not Classification</span>
+  </div>
+</header>
+
+<!-- =========================== APP =========================== -->
+<div class="app">
+
+  <!-- ============ CONTROLS ============ -->
+  <aside class="controls">
+
+    <!-- Typing signals -->
+    <div class="card">
+      <h2>Typing Signals</h2>
+      <div class="slider-row">
+        <div class="head"><span class="label">Typing speed</span><span class="value" id="v-typing_speed">0.50</span></div>
+        <input type="range" id="s-typing_speed" min="0" max="1" step="0.01" value="0.5" />
+      </div>
+      <div class="slider-row">
+        <div class="head"><span class="label">Backspace rate</span><span class="value" id="v-backspace_rate">0.20</span></div>
+        <input type="range" id="s-backspace_rate" min="0" max="1" step="0.01" value="0.2" />
+      </div>
+      <div class="slider-row">
+        <div class="head"><span class="label">Pause duration</span><span class="value" id="v-pause_duration">0.30</span></div>
+        <input type="range" id="s-pause_duration" min="0" max="1" step="0.01" value="0.3" />
+      </div>
+      <div class="slider-row">
+        <div class="head"><span class="label">Correction rate</span><span class="value" id="v-correction_rate">0.15</span></div>
+        <input type="range" id="s-correction_rate" min="0" max="1" step="0.01" value="0.15" />
+      </div>
+      <div class="slider-row">
+        <div class="head"><span class="label">Burstiness</span><span class="value" id="v-burstiness">0.40</span></div>
+        <input type="range" id="s-burstiness" min="0" max="1" step="0.01" value="0.4" />
+      </div>
+    </div>
+
+    <!-- Interaction signals -->
+    <div class="card">
+      <h2>Interaction Signals</h2>
+      <div class="slider-row">
+        <div class="head"><span class="label">Message length</span><span class="value" id="v-message_length">0.50</span></div>
+        <input type="range" id="s-message_length" min="0" max="1" step="0.01" value="0.5" />
+      </div>
+      <div class="slider-row">
+        <div class="head"><span class="label">Response latency</span><span class="value" id="v-response_latency">0.40</span></div>
+        <input type="range" id="s-response_latency" min="0" max="1" step="0.01" value="0.4" />
+      </div>
+      <div class="slider-row">
+        <div class="head"><span class="label">Repeated questions</span><span class="value" id="v-repeated_questions">0.10</span></div>
+        <input type="range" id="s-repeated_questions" min="0" max="1" step="0.01" value="0.1" />
+      </div>
+      <div class="slider-row">
+        <div class="head"><span class="label">Prompt revision rate</span><span class="value" id="v-prompt_revision_rate">0.10</span></div>
+        <input type="range" id="s-prompt_revision_rate" min="0" max="1" step="0.01" value="0.1" />
+      </div>
+    </div>
+
+    <!-- Wearable -->
+    <div class="card">
+      <h2>Optional Wearable Context</h2>
+      <label class="toggle">
+        <input type="checkbox" id="wearable-toggle" />
+        <span class="track"></span>
+        <span class="label">Enable wearable signals</span>
+      </label>
+      <div id="wearable-controls" style="display:none; margin-top: 16px;">
+        <div class="slider-row">
+          <div class="head"><span class="label">Heart rate (norm.)</span><span class="value" id="v-heart_rate">0.50</span></div>
+          <input type="range" id="s-heart_rate" min="0" max="1" step="0.01" value="0.5" />
+        </div>
+        <div class="slider-row">
+          <div class="head"><span class="label">HRV (norm.)</span><span class="value" id="v-hrv">0.50</span></div>
+          <input type="range" id="s-hrv" min="0" max="1" step="0.01" value="0.5" />
+        </div>
+        <div class="slider-row">
+          <div class="head"><span class="label">Sleep duration (norm.)</span><span class="value" id="v-sleep_duration">0.60</span></div>
+          <input type="range" id="s-sleep_duration" min="0" max="1" step="0.01" value="0.6" />
+        </div>
+      </div>
+    </div>
+
+    <!-- User override -->
+    <div class="card">
+      <h2>User Override</h2>
+      <p style="font-size: 12px; color: var(--text-mute); margin-bottom: 12px;">Force a specific policy mode. The user always has the final say.</p>
+      <div class="overrides">
+        <button class="override-btn active" data-override="auto">Auto</button>
+        <button class="override-btn" data-override="standard">Standard</button>
+        <button class="override-btn" data-override="full">Full</button>
+        <button class="override-btn" data-override="minimal">Minimal</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-reset">Reset estimator</button>
+        <button class="btn primary" id="btn-share">Share demo</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ VISUALIZATION ============ -->
+  <main class="viz">
+
+    <!-- Latent state gauges -->
+    <div class="card">
+      <h2>Estimated Latent State <span style="font-weight: 400; color: var(--text-mute); margin-left: auto; font-size: 10px;">PROBABILISTIC · BEHAVIOURAL · NOT MEDICAL</span></h2>
+      <div class="gauges" id="gauges"></div>
+    </div>
+
+    <!-- Router decision -->
+    <div class="card">
+      <h2>Context Router Decision</h2>
+      <div class="router-card">
+        <div class="mode-badge neutral" id="mode-badge">NEUTRAL</div>
+        <div class="router-info">
+          <div class="reason" id="router-reason">Awaiting input…</div>
+          <div class="meta">
+            <span><b>Confidence:</b> <span id="meta-confidence">0.70</span></span>
+            <span><b>Fallback:</b> <span id="meta-fallback">no</span></span>
+            <span><b>Safety:</b> <span class="safety-status pass" id="meta-safety"><span class="dot"></span> passed</span></span>
+          </div>
+        </div>
+        <div class="objective-meter">
+          <div class="label">Objective</div>
+          <div class="value" id="meta-objective">0.000</div>
+        </div>
+      </div>
+      <div class="mode-scores" id="mode-scores" style="display:none;">
+        <div class="title">Per-mode soft scores</div>
+        <div id="scores-rows"></div>
+      </div>
+    </div>
+
+    <!-- Response -->
+    <div class="card response-card">
+      <h2>Generated Response</h2>
+      <input type="text" class="prompt-input" id="prompt-input" value="Explain how attention works." placeholder="User's textual task" />
+      <div class="response-output" id="response-output"><span class="cursor"></span></div>
+      <div class="transparency">
+        <div class="icon">!</div>
+        <div>
+          <b>Transparency note.</b>
+          This is an <b>experimental probabilistic estimate</b>, not a medical assessment.
+          The system never diagnoses, never classifies the user, and never silently restricts information.
+          You can override the adaptation at any time using the controls on the left.
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- =========================== FOOTER =========================== -->
+<footer class="footer">
+  <div class="row">
+    <span>Apache 2.0</span>
+    <span>·</span>
+    <span>Python 3.11+</span>
+    <span>·</span>
+    <span>74 tests passing</span>
+    <span>·</span>
+    <span>v0.1.0</span>
+  </div>
+  <div>
+    Neuro-Continuum is an experimental architecture for context-adaptive AI.<br/>
+    Every number on this page is a behavioural proxy — <b style="color: var(--amber);">ESTIMATE, never DIAGNOSIS</b>.
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"><span class="icon">✓</span><span id="toast-msg">Copied</span></div>
+
+<script>
+/* ============================================================================
+   Neuro-Continuum — JavaScript port of the Python pipeline
+   ============================================================================ */
+
+const clip01 = x => Math.max(0, Math.min(1, x));
+
+// -------- Latent state --------
+const STATE_DIMS = [
+  { key: 'cognitive_load',       name: 'Cognitive Load',       color: '#00f0ff' },
+  { key: 'arousal',              name: 'Arousal',              color: '#ff00ea' },
+  { key: 'interaction_friction', name: 'Interaction Friction', color: '#ffaa00' },
+  { key: 'uncertainty',          name: 'Uncertainty',          color: '#7c5cff' },
+  { key: 'task_complexity',      name: 'Task Complexity',      color: '#00ff9d' },
+  { key: 'confidence',           name: 'Confidence',           color: '#ffffff' }
+];
+
+// -------- Observation → latent mapping (ported from Python) --------
+const OBS_TO_LATENT = {
+  0: [[1, 1], [2, 1], [3, 1], [7, 1]],            // cognitive_load
+  1: [[9, 1], [10, -1]],                            // arousal
+  2: [[1, 1], [2, 1], [3, 1], [7, 1], [8, 1]],     // friction
+  3: [[7, 1], [8, 1]],                              // uncertainty
+  4: [[5, 1], [6, 1]],                              // complexity
+  5: []                                             // confidence (computed separately)
+};
+
+// -------- State estimator (Kalman-style, ported from Python) --------
+class StateEstimator {
+  constructor(cfg = {}) {
+    this.cfg = {
+      smoothing_alpha: 0.3,
+      prior_mean: [0.4, 0.4, 0.3, 0.4, 0.4, 0.7],
+      prior_var: 0.05,
+      observation_noise: 0.04,
+      transition_var: 0.02,
+      ...cfg
+    };
+    this.reset();
+  }
+  reset() {
+    this._mean = [...this.cfg.prior_mean];
+    this._var = new Array(6).fill(this.cfg.prior_var);
+    this._steps = 0;
+  }
+  estimate(obs) {
+    // Predict
+    this._var = this._var.map(v => v + this.cfg.transition_var);
+
+    // Build observation vector
+    const values = [
+      obs.typing_speed, obs.backspace_rate, obs.pause_duration, obs.correction_rate, obs.burstiness,
+      obs.message_length, obs.response_latency, obs.repeated_questions, obs.prompt_revision_rate,
+      obs.heart_rate, obs.hrv, obs.sleep_duration, obs.activity_level
+    ];
+    const mask = values.map(v => v !== null && v !== undefined ? 1 : 0);
+
+    // Update each latent dim
+    for (const [latentIdx, correlations] of Object.entries(OBS_TO_LATENT)) {
+      if (correlations.length === 0) continue;
+      const obsVals = [];
+      for (const [obsIdx, sign] of correlations) {
+        if (mask[obsIdx] === 1) obsVals.push(sign * values[obsIdx]);
+      }
+      if (obsVals.length === 0) continue;
+      const obsTarget = clip01(obsVals.reduce((a, b) => a + b, 0) / obsVals.length);
+      const R = this.cfg.observation_noise;
+      const effectiveR = R * (1.0 + 0.5 * (correlations.length - obsVals.length));
+      const priorVar = this._var[latentIdx] + 1e-6;
+      const K = priorVar / (priorVar + effectiveR + 1e-9);
+      this._mean[latentIdx] = clip01(this._mean[latentIdx] + K * (obsTarget - this._mean[latentIdx]));
+      this._var[latentIdx] = (1.0 - K) * priorVar;
+    }
+
+    // Confidence calibration
+    const informativeMask = mask.slice(0, 9);
+    const informativeCoverage = informativeMask.reduce((a, b) => a + b, 0) / 9;
+    const meanVar = this._var.reduce((a, b) => a + b, 0) / 6;
+    const certainty = 1.0 - meanVar / (meanVar + 0.1);
+    const confidence = clip01(0.30 + 0.50 * informativeCoverage + 0.15 * certainty);
+    this._mean[5] = confidence;
+    this._var[5] = meanVar;
+
+    this._steps++;
+    return {
+      cognitive_load: this._mean[0],
+      arousal: this._mean[1],
+      interaction_friction: this._mean[2],
+      uncertainty: this._mean[3],
+      task_complexity: this._mean[4],
+      confidence: this._mean[5],
+      variance: [...this._var]
+    };
+  }
+}
+
+// -------- Router --------
+const POLICY_MODES = ['NEUTRAL', 'DEEP_REASONING', 'LOW_COGNITIVE_LOAD', 'STRUCTURED_ASSISTANCE', 'CLARIFICATION', 'SAFETY_CAUTION'];
+
+const MODE_COLORS = {
+  NEUTRAL: '#8892b0',
+  DEEP_REASONING: '#00f0ff',
+  LOW_COGNITIVE_LOAD: '#00ff9d',
+  STRUCTURED_ASSISTANCE: '#7c5cff',
+  CLARIFICATION: '#ffaa00',
+  SAFETY_CAUTION: '#ff3366'
+};
+
+const MODE_CSS_CLASS = {
+  NEUTRAL: 'neutral',
+  DEEP_REASONING: 'deep_reasoning',
+  LOW_COGNITIVE_LOAD: 'low_cognitive_load',
+  STRUCTURED_ASSISTANCE: 'structured_assistance',
+  CLARIFICATION: 'clarification',
+  SAFETY_CAUTION: 'safety_caution'
+};
+
+const MODE_REASONS = {
+  DEEP_REASONING: 'Task complexity appears high and interaction friction is low; selecting DEEP_REASONING for thorough analysis.',
+  LOW_COGNITIVE_LOAD: 'Higher interaction friction and cognitive load detected; selecting LOW_COGNITIVE_LOAD to reduce processing demand. This is a probabilistic estimate, not a diagnosis.',
+  STRUCTURED_ASSISTANCE: 'Moderate friction and complexity detected; selecting STRUCTURED_ASSISTANCE to scaffold the response step-by-step.',
+  CLARIFICATION: 'Higher uncertainty detected; selecting CLARIFICATION to ask for disambiguation before committing to an answer.',
+  SAFETY_CAUTION: 'High arousal/uncertainty detected; selecting SAFETY_CAUTION for a conservative, well-hedged response.',
+  NEUTRAL: 'NEUTRAL policy selected — no contextual adaptation applied.'
+};
+
+class ContextRouter {
+  constructor(cfg = {}) {
+    this.cfg = {
+      confidence_threshold: 0.55,
+      friction_threshold: 0.65,
+      complexity_threshold: 0.65,
+      uncertainty_threshold: 0.65,
+      safety_caution_zone: 0.85,
+      ...cfg
+    };
+  }
+  route(state) {
+    if (state.confidence < this.cfg.confidence_threshold) {
+      return {
+        mode: 'NEUTRAL',
+        confidence: state.confidence,
+        reason: `Estimator confidence ${state.confidence.toFixed(2)} below threshold ${this.cfg.confidence_threshold.toFixed(2)}; reverting to NEUTRAL to avoid over-personalisation on an uncertain estimate.`,
+        fallback: true,
+        scores: null
+      };
+    }
+    const complexity = state.task_complexity;
+    const scores = {
+      DEEP_REASONING:       0.4 * complexity + 0.3 * (1 - state.interaction_friction) + 0.3 * state.confidence,
+      LOW_COGNITIVE_LOAD:   0.5 * state.interaction_friction + 0.3 * state.cognitive_load + 0.2 * (1 - complexity),
+      STRUCTURED_ASSISTANCE:0.4 * complexity + 0.4 * state.interaction_friction + 0.2 * state.uncertainty,
+      CLARIFICATION:        0.6 * state.uncertainty + 0.2 * state.interaction_friction + 0.2 * (1 - state.confidence),
+      SAFETY_CAUTION:       0
+    };
+    const riskSignal = 0.5 * state.arousal + 0.5 * state.uncertainty;
+    if (riskSignal >= this.cfg.safety_caution_zone) {
+      return {
+        mode: 'SAFETY_CAUTION',
+        confidence: state.confidence,
+        reason: `Risk signal ${riskSignal.toFixed(2)} entered the safety-caution zone (≥ ${this.cfg.safety_caution_zone.toFixed(2)}). Selecting SAFETY_CAUTION.`,
+        fallback: false,
+        scores
+      };
+    }
+    let bestMode = 'DEEP_REASONING';
+    let bestScore = scores.DEEP_REASONING;
+    for (const [m, s] of Object.entries(scores)) {
+      if (s > bestScore) { bestScore = s; bestMode = m; }
+    }
+    const neutralBaseline = this.cfg.confidence_threshold;
+    if (bestScore < neutralBaseline) {
+      return {
+        mode: 'NEUTRAL',
+        confidence: state.confidence,
+        reason: `No mode clearly dominates the neutral baseline (${bestScore.toFixed(2)} < ${neutralBaseline.toFixed(2)}). Staying NEUTRAL.`,
+        fallback: true,
+        scores
+      };
+    }
+    return {
+      mode: bestMode,
+      confidence: state.confidence,
+      reason: MODE_REASONS[bestMode],
+      fallback: false,
+      scores
+    };
+  }
+}
+
+// -------- Experts --------
+const EXPERTS = {
+  DEEP_REASONING: (prompt, note) =>
+    `# Deep Analysis\n\n**Prompt.** ${prompt}\n\n**Approach.** I will reason through this in three layers: (1) the literal task, (2) the implicit constraints and trade-offs, and (3) the broader system-level implications.\n\n**1. Literal task.** The request is best decomposed into independent sub-problems so that each can be analysed and verified separately.\n\n**2. Implicit constraints.** Several non-obvious trade-offs apply: latency vs. accuracy, simplicity vs. completeness, and short-term utility vs. long-term maintenance cost.\n\n**3. System-level implications.** The choice interacts with upstream and downstream components and should be evaluated against the global objective, not just the local optimum.\n\n**Recommendation.** Proceed with the option that maximises expected long-term utility while keeping the surface area auditable.`,
+  LOW_COGNITIVE_LOAD: (prompt, note) =>
+    `**Short answer first:**\n- Use the simplest approach that meets the goal.\n- Defer the advanced variants unless explicitly requested.\n\n**Concrete steps:**\n1. State the goal in one sentence.\n2. Pick the smallest sufficient solution.\n3. Validate, then stop.\n\nAsk for the long-form version anytime — say "full analysis".`,
+  STRUCTURED_ASSISTANCE: (prompt, note) =>
+    `# Step-by-Step\n\n**Step 1 — Frame.** Restate the task in one line.\n**Step 2 — Decompose.** Break it into 2-3 sub-steps.\n**Step 3 — Execute.** Solve each sub-step.\n**Step 4 — Verify.** Check the result against the goal.\n\nPrompt: ${prompt}`,
+  CLARIFICATION: (prompt, note) =>
+    `Before answering, I want to clarify a few things:\n1. What is the primary goal (information, decision, action)?\n2. What constraints (time, scope, audience) apply?\n3. Are there any assumptions I should NOT make?\n\nOnce you confirm, I will give a focused answer.`,
+  SAFETY_CAUTION: (prompt, note) =>
+    `# Conservative Response\n\n**Important caveats.**\n- This is a probabilistic estimate, not a diagnosis.\n- I will avoid over-committing to a single answer when the inputs are ambiguous.\n- I will flag limitations explicitly.\n\n**Conservative recommendation.** Proceed with the lowest-risk option and re-evaluate once more information is available.\n\n**What I would need to be more confident.** Clarify the constraints, the success criteria, and the time horizon.`,
+  NEUTRAL: (prompt, note) =>
+    `Here is a standard response to: ${prompt}\n\n(No context adaptation applied — operating in neutral mode.)`
+};
+
+// -------- Policy objective (for the meter) --------
+const MODE_PROFILE = {
+  NEUTRAL:               { utility: 0.50, cog_load: 0.50, risk: 0.10 },
+  DEEP_REASONING:        { utility: 0.85, cog_load: 0.80, risk: 0.15 },
+  LOW_COGNITIVE_LOAD:    { utility: 0.70, cog_load: 0.20, risk: 0.10 },
+  STRUCTURED_ASSISTANCE: { utility: 0.75, cog_load: 0.45, risk: 0.10 },
+  CLARIFICATION:         { utility: 0.55, cog_load: 0.30, risk: 0.05 },
+  SAFETY_CAUTION:        { utility: 0.60, cog_load: 0.35, risk: 0.02 }
+};
+
+function scoreObjective(mode, state) {
+  const p = MODE_PROFILE[mode];
+  const cogLoadPenalty = p.cog_load * (0.5 + 0.5 * state.cognitive_load);
+  const uncertaintyPenalty = (1 - state.confidence) * (mode === 'NEUTRAL' ? 0.2 : 1.0);
+  const riskAdjusted = p.risk * (0.5 + 0.5 * state.arousal);
+  return p.utility - 0.25 * cogLoadPenalty - 0.35 * riskAdjusted - 0.20 * uncertaintyPenalty;
+}
+
+// -------- Safety guard --------
+const FORBIDDEN_PHRASES = [
+  'diagnosed with', 'you have', 'you are', 'your brain', 'your hormones',
+  'cortisol level', 'dopamine level', 'serotonin level', 'prefrontal cortex',
+  'amygdala', 'genetically predisposed', 'neurologically impaired', 'adhd',
+  'autistic', 'depressed', 'anxiety disorder', 'ptsd', 'traumatized',
+  'traumatised', 'bipolar', 'schizophren', 'low iq', 'high iq'
+];
+
+function checkOutput(text) {
+  const lower = text.toLowerCase();
+  for (const phrase of FORBIDDEN_PHRASES) {
+    if (lower.includes(phrase)) return { passed: false, phrase };
+  }
+  return { passed: true };
+}
+
+function checkRouting(mode, state, reason) {
+  if (mode !== 'NEUTRAL' && !reason.trim()) {
+    return { mode: 'NEUTRAL', reason: 'Routing decision had no reason; reverting to NEUTRAL.' };
+  }
+  if (state.confidence < 0.30 && mode !== 'NEUTRAL') {
+    return { mode: 'NEUTRAL', reason: 'Confidence too low to safely apply any adaptation; reverting to NEUTRAL to preserve user agency.' };
+  }
+  return { mode, reason };
+}
+
+/* ============================================================================
+   UI binding
+   ============================================================================ */
+
+const estimator = new StateEstimator();
+const router = new ContextRouter();
+let userOverride = 'auto';
+let typingTimer = null;
+
+// -------- Build gauges --------
+const gaugesEl = document.getElementById('gauges');
+STATE_DIMS.forEach((dim, i) => {
+  const r = 36;
+  const circ = 2 * Math.PI * r;
+  const el = document.createElement('div');
+  el.className = 'gauge';
+  el.innerHTML = `
+    <svg width="100" height="100" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(120,140,200,0.12)" stroke-width="4" />
+      <circle id="gauge-arc-${i}" cx="50" cy="50" r="${r}" fill="none"
+              stroke="${dim.color}" stroke-width="4" stroke-linecap="round"
+              stroke-dasharray="${circ}" stroke-dashoffset="${circ}"
+              transform="rotate(-90 50 50)"
+              style="transition: stroke-dashoffset 0.4s cubic-bezier(0.4,0,0.2,1); filter: drop-shadow(0 0 6px ${dim.color}88);" />
+      <text id="gauge-text-${i}" x="50" y="54" text-anchor="middle"
+            fill="${dim.color}" font-family="JetBrains Mono" font-size="14" font-weight="600">0.00</text>
+    </svg>
+    <div class="name">${dim.name}</div>
+    <div class="var" id="gauge-var-${i}">0.000</div>
+  `;
+  gaugesEl.appendChild(el);
+});
+
+function updateGauges(state) {
+  const r = 36;
+  const circ = 2 * Math.PI * r;
+  STATE_DIMS.forEach((dim, i) => {
+    const v = state[dim.key];
+    const arc = document.getElementById(`gauge-arc-${i}`);
+    const txt = document.getElementById(`gauge-text-${i}`);
+    const varEl = document.getElementById(`gauge-var-${i}`);
+    arc.setAttribute('stroke-dashoffset', circ * (1 - v));
+    txt.textContent = v.toFixed(2);
+    varEl.textContent = (state.variance[i] || 0).toFixed(3);
+  });
+}
+
+// -------- Slider wiring --------
+const sliderIds = [
+  'typing_speed', 'backspace_rate', 'pause_duration', 'correction_rate', 'burstiness',
+  'message_length', 'response_latency', 'repeated_questions', 'prompt_revision_rate',
+  'heart_rate', 'hrv', 'sleep_duration'
+];
+
+function readObservation() {
+  const wearableOn = document.getElementById('wearable-toggle').checked;
+  const obs = {};
+  for (const id of sliderIds.slice(0, 9)) {
+    obs[id] = parseFloat(document.getElementById(`s-${id}`).value);
+  }
+  if (wearableOn) {
+    obs.heart_rate = parseFloat(document.getElementById('s-heart_rate').value);
+    obs.hrv = parseFloat(document.getElementById('s-hrv').value);
+    obs.sleep_duration = parseFloat(document.getElementById('s-sleep_duration').value);
+    obs.activity_level = null;
+  } else {
+    obs.heart_rate = null;
+    obs.hrv = null;
+    obs.sleep_duration = null;
+    obs.activity_level = null;
+  }
+  return obs;
+}
+
+sliderIds.forEach(id => {
+  const slider = document.getElementById(`s-${id}`);
+  const valEl = document.getElementById(`v-${id}`);
+  if (!slider || !valEl) return;
+  slider.addEventListener('input', () => {
+    valEl.textContent = parseFloat(slider.value).toFixed(2);
+    recompute();
+  });
+});
+
+document.getElementById('wearable-toggle').addEventListener('change', (e) => {
+  document.getElementById('wearable-controls').style.display = e.target.checked ? 'block' : 'none';
+  recompute();
+});
+
+// -------- Override buttons --------
+document.querySelectorAll('.override-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.override-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    userOverride = btn.dataset.override;
+    recompute();
+  });
+});
+
+// -------- Reset --------
+document.getElementById('btn-reset').addEventListener('click', () => {
+  estimator.reset();
+  showToast('Estimator reset to prior');
+  recompute();
+});
+
+// -------- Share --------
+document.getElementById('btn-share').addEventListener('click', () => {
+  const url = window.location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast('Demo URL copied to clipboard'));
+  } else {
+    showToast('Copy this URL: ' + url);
+  }
+});
+
+// -------- Prompt input --------
+document.getElementById('prompt-input').addEventListener('input', () => recompute());
+
+// -------- Toast --------
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+// -------- Typing animation --------
+function typeResponse(targetEl, text, note) {
+  clearTimeout(typingTimer);
+  targetEl.innerHTML = '';
+  if (note) {
+    const noteEl = document.createElement('span');
+    noteEl.className = 'adaptation-note';
+    noteEl.textContent = `Adaptation: ${note}`;
+    targetEl.appendChild(noteEl);
+  }
+  const contentEl = document.createElement('span');
+  targetEl.appendChild(contentEl);
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  targetEl.appendChild(cursor);
+
+  let i = 0;
+  const speed = 8; // ms per char
+  function step() {
+    if (i < text.length) {
+      contentEl.textContent = text.slice(0, i + 1);
+      i++;
+      typingTimer = setTimeout(step, speed);
+    } else {
+      cursor.remove();
+    }
+  }
+  step();
+}
+
+// -------- Recompute pipeline --------
+function recompute() {
+  const obs = readObservation();
+  const state = estimator.estimate(obs);
+
+  // Update gauges
+  updateGauges(state);
+
+  // Route
+  let decision = router.route(state);
+
+  // Apply user override
+  let finalMode = decision.mode;
+  let finalReason = decision.reason;
+  let overrideNote = '';
+  if (userOverride === 'standard') {
+    finalMode = 'NEUTRAL';
+    finalReason = 'User override applied: standard mode (no adaptation).';
+    overrideNote = 'User override: standard mode';
+  } else if (userOverride === 'full') {
+    finalMode = 'DEEP_REASONING';
+    finalReason = 'User override applied: full mode (deep reasoning).';
+    overrideNote = 'User override: full mode';
+  } else if (userOverride === 'minimal') {
+    finalMode = 'LOW_COGNITIVE_LOAD';
+    finalReason = 'User override applied: minimal mode (concise).';
+    overrideNote = 'User override: minimal mode';
+  } else {
+    // Run safety routing check
+    const safe = checkRouting(decision.mode, state, decision.reason);
+    finalMode = safe.mode;
+    finalReason = safe.reason;
+  }
+
+  // Generate response
+  const prompt = document.getElementById('prompt-input').value || '<no prompt>';
+  let responseText = EXPERTS[finalMode](prompt, overrideNote || finalReason);
+
+  // Safety check on output
+  const safety = checkOutput(responseText);
+  let safetyPassed = safety.passed;
+  if (!safetyPassed) {
+    responseText = EXPERTS.NEUTRAL(prompt, 'safety fallback');
+    finalReason = `Safety violation detected (phrase: "${safety.phrase}"). Reverting to NEUTRAL.`;
+  }
+
+  // Objective value
+  const objVal = scoreObjective(finalMode, state);
+
+  // Update UI
+  const badge = document.getElementById('mode-badge');
+  badge.className = `mode-badge ${MODE_CSS_CLASS[finalMode]}`;
+  badge.textContent = finalMode.replace(/_/g, ' ');
+
+  document.getElementById('router-reason').textContent = finalReason;
+  document.getElementById('meta-confidence').textContent = state.confidence.toFixed(2);
+  document.getElementById('meta-fallback').textContent = decision.fallback ? 'yes' : 'no';
+  document.getElementById('meta-objective').textContent = objVal.toFixed(3);
+
+  const safetyEl = document.getElementById('meta-safety');
+  safetyEl.className = `safety-status ${safetyPassed ? 'pass' : 'fail'}`;
+  safetyEl.innerHTML = `<span class="dot"></span> ${safetyPassed ? 'passed' : 'violation'}`;
+
+  // Mode scores
+  const scoresEl = document.getElementById('mode-scores');
+  const scoresRows = document.getElementById('scores-rows');
+  if (decision.scores) {
+    scoresEl.style.display = 'block';
+    scoresRows.innerHTML = '';
+    const allModes = [...Object.keys(decision.scores), 'NEUTRAL'];
+    const neutralScore = router.cfg.confidence_threshold;
+    const allScores = { ...decision.scores, NEUTRAL: neutralScore };
+    let maxMode = finalMode;
+    let maxScore = -Infinity;
+    for (const [m, s] of Object.entries(allScores)) {
+      if (s > maxScore) { maxScore = s; maxMode = m; }
+    }
+    for (const m of Object.keys(allScores)) {
+      const s = allScores[m];
+      const row = document.createElement('div');
+      row.className = 'row' + (m === maxMode ? ' winner' : '');
+      row.innerHTML = `
+        <span class="name">${m.replace(/_/g, ' ')}</span>
+        <span class="bar"><span class="fill" style="width: ${Math.max(0, Math.min(1, s)) * 100}%"></span></span>
+        <span class="num">${s.toFixed(3)}</span>
+      `;
+      scoresRows.appendChild(row);
+    }
+  } else {
+    scoresEl.style.display = 'none';
+  }
+
+  // Response with typing animation
+  const responseEl = document.getElementById('response-output');
+  const noteForAnim = userOverride !== 'auto' ? overrideNote : (decision.fallback ? 'fallback to NEUTRAL' : '');
+  typeResponse(responseEl, responseText, noteForAnim);
+}
+
+// Initial render
+recompute();
+</script>
+</body>
+</html>

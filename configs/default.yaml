@@ -1,0 +1,72 @@
+# Default configuration for Neuro-Continuum
+# All thresholds are research defaults and should be calibrated per deployment.
+
+project:
+  name: neuro-continuum
+  version: 0.1.0
+  seed: 42
+
+state:
+  # Latent state dimensionality is fixed by the LatentState schema.
+  # These defaults control the Bayesian state estimator.
+  smoothing_alpha: 0.3        # exponential smoothing factor (0..1)
+  prior_mean: [0.4, 0.4, 0.3, 0.4, 0.4, 0.7]  # cognitive_load, arousal, friction, uncertainty, complexity, confidence
+  prior_var: 0.05
+  observation_noise: 0.04
+  transition_var: 0.02
+  missing_signal_imputation: "last_known"   # last_known | prior | zero
+
+features:
+  typing:
+    window_seconds: 30
+    min_keystrokes: 5
+  interaction:
+    history_window: 8
+  wearable:
+    enabled: false
+    # Wearables are OPTIONAL contextual signals — never direct biological readouts.
+
+router:
+  confidence_threshold: 0.55        # below this, NEUTRAL policy is forced
+  friction_threshold: 0.65
+  complexity_threshold: 0.65
+  uncertainty_threshold: 0.65
+  safety_caution_zone: 0.85
+
+policy:
+  lambda_cognitive_load: 0.25
+  lambda_risk: 0.35
+  lambda_uncertainty: 0.20
+  # These weights are conceptual, not empirically fitted.
+
+memory:
+  enabled: true
+  max_entries: 200
+  decay_half_life_steps: 50
+
+privacy:
+  raw_signal_storage: false
+  feature_storage: true
+  state_storage: true
+  allow_central_raw_signals: false
+
+safety:
+  enforce_no_medical_diagnosis: true
+  enforce_no_biological_determinism: true
+  enforce_no_sensitive_profiling: true
+  enforce_transparency: true
+  enforce_user_agency: true
+  forbidden_labels:
+    - anxious
+    - traumatized
+    - genetically_predisposed
+    - neurologically_impaired
+    - adhd
+    - autistic
+    - depressed
+
+federation:
+  enabled: false             # disabled by default; enable in research.yaml for simulations
+  num_clients: 5
+  rounds: 3
+  note: "Research prototype only. Real deployment requires secure aggregation + DP."

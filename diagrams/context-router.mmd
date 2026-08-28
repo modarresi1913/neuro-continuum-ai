@@ -1,0 +1,25 @@
+%% Neuro-Continuum — Context Router
+flowchart TD
+    Start["Latent state S_t<br/>(with confidence c)"]
+    Check{"c < threshold?"}
+    Neutral["NEUTRAL policy<br/>(safe default, no adaptation)"]
+    Risk{"risk_signal ≥ safety zone?<br/>(0.5·arousal + 0.5·uncertainty)"}
+    Safety["SAFETY_CAUTION policy"]
+    Scores["Compute soft scores for:<br/>- DEEP_REASONING<br/>- LOW_COGNITIVE_LOAD<br/>- STRUCTURED_ASSISTANCE<br/>- CLARIFICATION"]
+    Best["Pick argmax mode"]
+    BelowBaseline{"best_score < neutral_baseline?"}
+    Argmax["Return argmax mode<br/>with explanation"]
+
+    Start --> Check
+    Check -- "yes" --> Neutral
+    Check -- "no" --> Risk
+    Risk -- "yes" --> Safety
+    Risk -- "no" --> Scores
+    Scores --> Best
+    Best --> BelowBaseline
+    BelowBaseline -- "yes" --> Neutral
+    BelowBaseline -- "no" --> Argmax
+
+    classDef safe fill:#e8ffe8,stroke:#1b8b3a,color:#000
+    classDef danger fill:#ffe8e8,stroke:#b81b1b,color:#000
+    class Neutral,Safety safe

@@ -1,0 +1,29 @@
+# Research configuration — enables federation simulation and stricter evaluation.
+defaults_from: default.yaml
+
+project:
+  seed: 2024
+
+state:
+  smoothing_alpha: 0.25
+  observation_noise: 0.06
+  transition_var: 0.03
+
+router:
+  confidence_threshold: 0.60
+
+policy:
+  lambda_cognitive_load: 0.30
+  lambda_risk: 0.40
+  lambda_uncertainty: 0.25
+
+federation:
+  enabled: true
+  num_clients: 8
+  rounds: 5
+  note: "Research prototype. NOT production-grade federated learning."
+
+experiments:
+  synthetic_users: 200
+  interactions_per_user: 30
+  bootstrap_iterations: 200

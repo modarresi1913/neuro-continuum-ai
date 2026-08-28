@@ -1,0 +1,32 @@
+%% Neuro-Continuum — Privacy Boundary
+flowchart LR
+    subgraph Local["Local device"]
+        direction TB
+        Raw["Raw signals<br/>(keystrokes, messages,<br/>wearable samples)"]
+        FE["Feature Engine"]
+        SE["State Estimator"]
+        Mem["Longitudinal Memory"]
+        PB["Privacy Boundary<br/>(policy-as-code)"]
+    end
+
+    subgraph Central["Policy layer"]
+        Router["Context Router"]
+        Experts["Experts"]
+    end
+
+    Raw --> FE
+    FE --> SE
+    SE --> Mem
+    FE -.->|"features<br/>(NEVER raw)"| PB
+    SE -.->|"latent state<br/>(NEVER raw)"| PB
+    PB -->|features + state| Router
+    Router --> Experts
+
+    PB -.->|"blocks: raw signals<br/>crossing boundary"| Raw
+
+    classDef local fill:#e8f4f8,stroke:#1f6f8b,color:#000
+    classDef central fill:#fff4e8,stroke:#b8651b,color:#000
+    classDef guard fill:#ffe8e8,stroke:#b81b1b,color:#000
+    class Raw,FE,SE,Mem local
+    class Router,Experts central
+    class PB guard

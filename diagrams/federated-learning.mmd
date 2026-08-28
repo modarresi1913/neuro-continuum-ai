@@ -1,0 +1,41 @@
+%% Neuro-Continuum — Federated Learning (research prototype)
+flowchart TB
+    subgraph Server["Coordination server"]
+        Global["Global state<br/>(estimator hyperparameters /<br/>router thresholds)"]
+        Agg["FedAvg aggregation<br/>(element-wise mean)"]
+    end
+
+    subgraph C1["Client 1 (local)"]
+        D1["Private synthetic dataset"]
+        L1["Local step<br/>(blend global + private)"]
+        U1["Submit update"]
+    end
+
+    subgraph C2["Client 2 (local)"]
+        D2["Private synthetic dataset"]
+        L2["Local step"]
+        U2["Submit update"]
+    end
+
+    subgraph C3["Client N (local)"]
+        D3["Private synthetic dataset"]
+        L3["Local step"]
+        U3["Submit update"]
+    end
+
+    Global --> L1
+    Global --> L2
+    Global --> L3
+    D1 --> L1 --> U1
+    D2 --> L2 --> U2
+    D3 --> L3 --> U3
+    U1 --> Agg
+    U2 --> Agg
+    U3 --> Agg
+    Agg --> Global
+
+    Note["RESEARCH PROTOTYPE ONLY.<br/>Real deployment requires:<br/>- secure aggregation<br/>- differential privacy (DP-SGD / DP-FedAvg)<br/>- threat modelling<br/>- client identity protection<br/>- robustness to client drop-out"]:::note
+
+    classDef note fill:#ffe8e8,stroke:#b81b1b,color:#000,font-style:italic
+    classDef server fill:#fff4e8,stroke:#b8651b,color:#000
+    class Global,Agg server
