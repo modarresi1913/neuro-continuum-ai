@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Neuro-Continuum — Context-Adaptive AI | Open Source Research Prototype</title>
+<meta name="description" content="Neuro-Continuum is an experimental architecture for context-adaptive AI that estimates probabilistic interaction states and dynamically selects safer, more useful response policies. Privacy-preserving, uncertainty-aware, safety-guarded. Apache 2.0 open source." />
+<meta name="keywords" content="neuro-continuum, context-adaptive AI, adaptive AI, probabilistic latent state, Bayesian state-space model, mixture of experts, privacy-preserving AI, uncertainty-aware AI, responsible AI, AI safety" />
+<meta name="author" content="Neuro-Continuum Contributors" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://modarresi1913.github.io/neuro-continuum-ai/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Neuro-Continuum" />
+<meta property="og:url" content="https://modarresi1913.github.io/neuro-continuum-ai/" />
+<meta property="og:title" content="Neuro-Continuum — From Stateless AI to Context-Aware Intelligence" />
+<meta property="og:description" content="An experimental architecture for context-adaptive AI that estimates probabilistic interaction states and dynamically selects safer, more useful response policies. Try the live demo." />
+<meta property="og:image" content="https://opengraph.githubassets.com/1/modarresi1913/neuro-continuum-ai" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@neurocontinuum" />
+<meta name="twitter:creator" content="@modarresi1913" />
+<meta name="twitter:title" content="Neuro-Continuum — Context-Adaptive AI Research Prototype" />
+<meta name="twitter:description" content="From Stateless AI to Context-Aware Intelligence. Bayesian latent-state estimation + uncertainty-aware mixture-of-experts router. Try the live demo." />
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/modarresi1913/neuro-continuum-ai" />
+
+<!-- GEO -->
+<meta name="geo.region" content="WORLD" />
+<meta name="geo.placename" content="Global — Open Source Research Project" />
+<meta name="distribution" content="global" />
+<meta name="coverage" content="Worldwide" />
+<meta name="audience" content="researchers, engineers, AI scientists, machine learning practitioners" />
+
+<!-- Theme -->
+<meta name="theme-color" content="#060912" />
+<meta name="color-scheme" content="dark" />
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Neuro-Continuum",
+  "description": "An experimental architecture for context-adaptive AI that estimates probabilistic interaction states and dynamically selects safer, more useful response policies.",
+  "url": "https://modarresi1913.github.io/neuro-continuum-ai/",
+  "applicationCategory": "ScienceApplication",
+  "operatingSystem": "Cross-platform",
+  "softwareVersion": "0.1.0",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeRepository": "https://github.com/modarresi1913/neuro-continuum-ai",
+  "programmingLanguage": ["Python", "JavaScript"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Neuro-Continuum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neuro-Continuum is an experimental architecture for context-adaptive AI that estimates probabilistic interaction states from observable behavioral signals and dynamically selects safer, more useful response policies via a mixture-of-experts layer. It is privacy-preserving, uncertainty-aware, and safety-guarded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Neuro-Continuum a medical device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Neuro-Continuum is explicitly NOT a medical device, NOT a diagnostic instrument, and NOT a model of the human brain. It estimates behavioral latent states only. The safety guard enforces 5 rules including no medical diagnosis and no biological determinism."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #060912;
+  --bg-2: #0a0f1f;
+  --text: #e8ecf3;
+  --text-dim: #8892b0;
+  --cyan: #00f0ff;
+  --magenta: #ff00ea;
+  --green: #00ff9d;
+  --amber: #ffaa00;
+  --border: rgba(120, 140, 200, 0.18);
+}
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(0, 240, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 30%, rgba(255, 0, 234, 0.10), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(124, 92, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  z-index: -2;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120, 140, 200, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 140, 200, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 30%, transparent 80%);
+  z-index: -1;
+  animation: drift 60s linear infinite;
+}
+@keyframes drift { to { background-position: 56px 56px, 56px 56px; } }
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 80px 24px 60px;
+  text-align: center;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.4; transform: scale(0.7); } }
+
+h1 {
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #a0b0d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h1 .accent {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--magenta) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tagline {
+  font-size: clamp(16px, 2.2vw, 20px);
+  color: var(--text-dim);
+  max-width: 580px;
+  margin: 0 auto 36px;
+  line-height: 1.5;
+}
+.cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.btn {
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border);
+}
+.btn.primary {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(255, 0, 234, 0.2));
+  border-color: rgba(0, 240, 255, 0.5);
+  color: var(--cyan);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.15);
+}
+.btn.primary:hover {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(255, 0, 234, 0.3));
+  box-shadow: 0 0 32px rgba(0, 240, 255, 0.3);
+  transform: translateY(-1px);
+}
+.btn.secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+.btn.secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+.principles {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 60px;
+}
+.principles span {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.principles span b { color: var(--cyan); font-weight: 500; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+@media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat .label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  text-align: left;
+  margin-bottom: 48px;
+}
+@media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+.feature {
+  padding: 20px;
+  background: rgba(20, 27, 45, 0.4);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+.feature h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cyan);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.feature p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.disclaimer {
+  padding: 16px 20px;
+  background: rgba(255, 170, 0, 0.05);
+  border: 1px solid rgba(255, 170, 0, 0.2);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--amber);
+  text-align: left;
+  margin-bottom: 48px;
+}
+.disclaimer b { font-weight: 600; }
+
+.footer {
+  padding: 32px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.footer a { color: var(--cyan); text-decoration: none; }
+</style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge"><span class="dot"></span> v0.1.0 · Apache 2.0 · Open Source</div>
+
+    <h1>Neuro-<span class="accent">Continuum</span></h1>
+    <p class="tagline">From stateless AI to context-aware intelligence — an experimental architecture that estimates probabilistic interaction states and dynamically selects safer, more useful response policies.</p>
+
+    <div class="cta">
+      <a href="demo/neuro_continuum_viral.html" class="btn primary">▶ Try the Live Demo</a>
+      <a href="https://github.com/modarresi1913/neuro-continuum-ai" class="btn secondary">GitHub Repository →</a>
+    </div>
+
+    <div class="principles">
+      <span><b>Adaptation</b> ≠ Diagnosis</span>
+      <span><b>Personalization</b> ≠ Determinism</span>
+      <span><b>Context</b> → Policy, not Classification</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">6</div><div class="label">Latent Dimensions</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">Safety Rules</div></div>
+      <div class="stat"><div class="num">74</div><div class="label">Tests Passing</div></div>
+      <div class="stat"><div class="num">100%</div><div class="label">Open Source</div></div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <h3>Bayesian State Estimator</h3>
+        <p>Kalman-style state-space filter maintaining a posterior over 6 interpretable behavioural latent dimensions, with calibrated uncertainty.</p>
+      </div>
+      <div class="feature">
+        <h3>Uncertainty-Aware Router</h3>
+        <p>Selects from 6 policy modes. Falls back to NEUTRAL when confidence is low — over-personalisation on uncertain estimates is forbidden by design.</p>
+      </div>
+      <div class="feature">
+        <h3>Mixture-of-Experts Policy</h3>
+        <p>Each expert is tuned for a different interaction mode: deep reasoning, low cognitive load, structured assistance, clarification, safety caution, neutral.</p>
+      </div>
+      <div class="feature">
+        <h3>Privacy by Design</h3>
+        <p>Raw signals never cross the local/central boundary. Only derived features and the latent state are shared. Policy-as-code enforcement.</p>
+      </div>
+      <div class="feature">
+        <h3>Safety Guard</h3>
+        <p>5 non-negotiable rules enforced at runtime: no determinism, no diagnosis, no profiling, no manipulation, preserve user agency.</p>
+      </div>
+      <div class="feature">
+        <h3>Falsifiable Benchmark</h3>
+        <p>The benchmark is designed to produce positive, neutral, OR negative results. Contextual adaptation does not always improve every metric.</p>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <b>Transparency note.</b> Neuro-Continuum is an experimental research prototype. Every number it produces is a <b>probabilistic estimate of a behavioural latent state</b> — <b>NOT a medical diagnosis</b>, not a neurological measurement, and not a hormonal readout. The system never classifies users by protected characteristics. The user always has the final say via standard / full / minimal overrides.
+    </div>
+
+    <div class="footer">
+      <p>Apache 2.0 · Python 3.11+ · 74 tests passing · v0.1.0</p>
+      <p style="margin-top: 8px;">
+        <a href="https://github.com/modarresi1913/neuro-continuum-ai">GitHub</a> ·
+        <a href="demo/neuro_continuum_viral.html">Live Demo</a> ·
+        <a href="https://github.com/modarresi1913/neuro-continuum-ai/releases">Releases</a> ·
+        <a href="https://github.com/modarresi1913/neuro-continuum-ai/blob/main/CONTRIBUTING.md">Contributing</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

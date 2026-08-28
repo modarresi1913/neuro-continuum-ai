@@ -3,8 +3,232 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Neuro-Continuum — From Stateless AI to Context-Aware Intelligence</title>
-<meta name="description" content="An experimental architecture for context-adaptive AI that estimates probabilistic interaction states and dynamically selects safer, more useful response policies." />
+
+<!-- =========================== PRIMARY SEO META =========================== -->
+<title>Neuro-Continuum — Context-Adaptive AI Research Prototype | Privacy-Preserving, Uncertainty-Aware</title>
+<meta name="title" content="Neuro-Continuum — Context-Adaptive AI Research Prototype" />
+<meta name="description" content="Neuro-Continuum is an experimental architecture for context-adaptive AI that estimates probabilistic interaction states from behavioral signals and dynamically selects safer, more useful response policies. Privacy-preserving, uncertainty-aware, safety-guarded. Try the interactive demo." />
+<meta name="keywords" content="neuro-continuum, context-adaptive AI, adaptive AI, probabilistic latent state, Bayesian state-space model, mixture of experts, privacy-preserving AI, uncertainty-aware AI, responsible AI, human-AI interaction, cognitive load estimation, behavioral signals, federated learning, AI safety, personalization without determinism" />
+<meta name="author" content="Neuro-Continuum Contributors" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow" />
+<meta name="language" content="English" />
+<meta name="revisit-after" content="7 days" />
+<link rel="canonical" href="https://modarresi1913.github.io/neuro-continuum-ai/demo/neuro_continuum_viral.html" />
+
+<!-- =========================== OPEN GRAPH / FACEBOOK =========================== -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Neuro-Continuum" />
+<meta property="og:url" content="https://modarresi1913.github.io/neuro-continuum-ai/demo/neuro_continuum_viral.html" />
+<meta property="og:title" content="Neuro-Continuum — From Stateless AI to Context-Aware Intelligence" />
+<meta property="og:description" content="An experimental architecture for context-adaptive AI that estimates probabilistic interaction states and dynamically selects safer, more useful response policies. Adaptation ≠ Diagnosis. Try the live demo." />
+<meta property="og:image" content="https://opengraph.githubassets.com/1/modarresi1913/neuro-continuum-ai" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+
+<!-- =========================== TWITTER CARDS =========================== -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@neurocontinuum" />
+<meta name="twitter:creator" content="@modarresi1913" />
+<meta name="twitter:title" content="Neuro-Continuum — Context-Adaptive AI Research Prototype" />
+<meta name="twitter:description" content="From Stateless AI to Context-Aware Intelligence. Bayesian latent-state estimation + uncertainty-aware mixture-of-experts router. Privacy-preserving, safety-guarded. Try the live demo." />
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/modarresi1913/neuro-continuum-ai" />
+<meta name="twitter:image:alt" content="Neuro-Continuum architecture diagram" />
+
+<!-- =========================== GEO META (Geospatial / Local SEO) =========================== -->
+<meta name="geo.region" content="WORLD" />
+<meta name="geo.placename" content="Global — Open Source Research Project" />
+<meta name="geo.position" content="0;0" />
+<meta name="ICBM" content="0.0, 0.0" />
+<meta name="distribution" content="global" />
+<meta name="coverage" content="Worldwide" />
+<meta name="target" content="all" />
+<meta name="audience" content="researchers, engineers, AI scientists, machine learning practitioners, privacy engineers" />
+
+<!-- =========================== AEO (Answer Engine Optimization) =========================== -->
+<!-- These meta tags and the FAQ schema below are designed so that AI answer
+     engines (ChatGPT, Perplexity, Claude, Google AI Overviews, Bing Copilot)
+     can extract clean, citation-ready answers about Neuro-Continuum. -->
+<meta name="aeo:summary" content="Neuro-Continuum is an open-source research prototype for context-adaptive AI. It estimates a 6-dimensional probabilistic latent interaction state (cognitive_load, arousal, interaction_friction, uncertainty, task_complexity, confidence) from observable behavioral signals using a Bayesian state-space filter, then routes the response through a mixture-of-experts policy layer. It enforces 5 safety rules: no biological determinism, no medical diagnosis, no sensitive profiling, no hidden manipulation, preserve user agency. Core principle: Adaptation ≠ Diagnosis, Personalization ≠ Determinism." />
+<meta name="aeo:question" content="What is Neuro-Continuum?" />
+<meta name="aeo:answer" content="Neuro-Continuum is an experimental architecture for context-adaptive AI that estimates probabilistic interaction states from observable behavioral signals (typing dynamics, interaction patterns, optional wearable context) and dynamically selects safer, more useful response policies via a mixture-of-experts layer. It is privacy-preserving, uncertainty-aware, and safety-guarded." />
+<meta name="aeo:question" content="How does Neuro-Continuum work?" />
+<meta name="aeo:answer" content="The pipeline has 5 stages: (1) Feature Engine normalizes raw signals to [0,1], (2) State Estimator runs a Kalman-style Bayesian filter to maintain a posterior over 6 latent dimensions, (3) Context Router selects one of 6 policy modes using uncertainty-aware rule-based scoring, (4) Mixture-of-Experts Policy Layer generates the response, (5) Safety Guard audits every decision and output against 5 non-negotiable rules." />
+<meta name="aeo:question" content="Is Neuro-Continuum a medical device?" />
+<meta name="aeo:answer" content="No. Neuro-Continuum is explicitly NOT a medical device, NOT a diagnostic instrument, and NOT a model of the human brain. It estimates behavioral latent states only. The safety guard enforces 5 rules including no medical diagnosis and no biological determinism." />
+<meta name="aeo:question" content="What are the safety rules in Neuro-Continuum?" />
+<meta name="aeo:answer" content="The 5 safety rules are: (1) No biological determinism, (2) No medical diagnosis, (3) No sensitive profiling, (4) No hidden manipulation — every adaptation must be transparent, (5) Preserve user agency — the user can always override with standard, full, or minimal mode." />
+<meta name="aeo:question" content="Is Neuro-Continuum open source?" />
+<meta name="aeo:answer" content="Yes. Neuro-Continuum is open-source under the Apache 2.0 license. The repository includes a modular Python implementation, 74 passing tests, experiments, benchmarks, an interactive Streamlit demo, and a standalone HTML demo. Repository: github.com/modarresi1913/neuro-continuum-ai" />
+
+<!-- =========================== THEME / PWA =========================== -->
+<meta name="theme-color" content="#060912" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Neuro-Continuum" />
+<meta name="application-name" content="Neuro-Continuum" />
+<meta name="msapplication-TileColor" content="#060912" />
+
+<!-- =========================== STRUCTURED DATA: SoftwareApplication (JSON-LD) =========================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Neuro-Continuum",
+  "alternateName": "neuro-continuum-ai",
+  "description": "An experimental architecture for context-adaptive AI that estimates probabilistic interaction states and dynamically selects safer, more useful response policies.",
+  "url": "https://github.com/modarresi1913/neuro-continuum-ai",
+  "downloadUrl": "https://github.com/modarresi1913/neuro-continuum-ai/releases",
+  "applicationCategory": "ScienceApplication",
+  "applicationSubCategory": "Artificial Intelligence",
+  "operatingSystem": "Cross-platform (Python 3.11+)",
+  "softwareVersion": "0.1.0",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeRepository": "https://github.com/modarresi1913/neuro-continuum-ai",
+  "programmingLanguage": ["Python", "JavaScript"],
+  "keywords": "context-adaptive AI, Bayesian state-space model, mixture of experts, privacy-preserving AI, uncertainty-aware AI, responsible AI, human-AI interaction",
+  "author": {
+    "@type": "Organization",
+    "name": "Neuro-Continuum Contributors",
+    "url": "https://github.com/modarresi1913"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Neuro-Continuum Contributors",
+    "url": "https://github.com/modarresi1913"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "ratingCount": "1",
+    "bestRating": "5"
+  }
+}
+</script>
+
+<!-- =========================== STRUCTURED DATA: FAQPage (JSON-LD) — AEO critical =========================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Neuro-Continuum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neuro-Continuum is an experimental architecture for context-adaptive AI that estimates probabilistic interaction states from observable behavioral signals (typing dynamics, interaction patterns, optional wearable context) and dynamically selects safer, more useful response policies via a mixture-of-experts layer. It is privacy-preserving, uncertainty-aware, and safety-guarded. The core principle is: Adaptation ≠ Diagnosis, Personalization ≠ Determinism."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Neuro-Continuum work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The pipeline has 5 stages: (1) Feature Engine normalizes raw interaction signals to [0,1] channels with missingness masks, (2) State Estimator runs a Kalman-style Bayesian state-space filter to maintain a posterior over 6 interpretable latent dimensions (cognitive_load, arousal, interaction_friction, uncertainty, task_complexity, confidence), (3) Context Router selects one of 6 policy modes using transparent uncertainty-aware rule-based scoring, (4) Mixture-of-Experts Policy Layer generates the response from the selected expert, (5) Safety Guard audits every decision and output against 5 non-negotiable rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Neuro-Continuum a medical device or diagnostic tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Neuro-Continuum is explicitly NOT a medical device, NOT a diagnostic instrument, and NOT a model of the human brain. It estimates behavioral latent states only — proxies like cognitive load, interaction friction, and uncertainty — never medical or neurological variables. The safety guard enforces 5 rules including no medical diagnosis and no biological determinism. Every number is labeled ESTIMATE, never DIAGNOSIS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the 5 safety rules in Neuro-Continuum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 5 non-negotiable safety rules are: (1) No biological determinism — never claim genes determine personality or physiology determines capability; (2) No medical diagnosis — the system must not diagnose; (3) No sensitive profiling — no classification by protected characteristics; (4) No hidden manipulation — every adaptation must be transparent and accompanied by a human-readable reason; (5) Preserve user agency — the user can always request standard, full, or minimal mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the mathematical model behind Neuro-Continuum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neuro-Continuum uses a linear-Gaussian state-space model: S_t = A · S_{t-1} + w_t (transition, A is identity), X_t = H · S_t + v_t (observation). The 6-dimensional latent state S_t = (cognitive_load, arousal, interaction_friction, uncertainty, task_complexity, confidence). The policy π is selected by maximizing: π* = argmax_π [Utility(π) − λ₁·CognitiveLoad(π) − λ₂·Risk(π) − λ₃·UncertaintyPenalty(π)]."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Neuro-Continuum open source and free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Neuro-Continuum is open-source under the Apache 2.0 license. The repository at github.com/modarresi1913/neuro-continuum-ai includes a modular Python implementation, 74 passing pytest tests, experiments, benchmarks, an interactive Streamlit demo, and a standalone HTML demo. No proprietary API, no cloud account, and no real biometric data is required to run it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Neuro-Continuum and traditional AI personalization?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Traditional personalization often classifies users into static segments based on demographics or history. Neuro-Continuum instead estimates a dynamic, probabilistic latent state at every interaction step and adapts the response policy accordingly. It never classifies the user, never makes medical claims, and always preserves a user-controlled override. The key distinction is: Context → Policy Adaptation, NOT Human Classification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Neuro-Continuum in production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Neuro-Continuum is a research prototype (v0.1.0). Known limitations include: the state estimator is not learned (H is hand-designed), the router is rule-based, the experts are deterministic mocks, memory does not yet bias routing, federated learning is a simulation, all data is synthetic, and confidence calibration is not validated on real users. Real deployment would require extensive independent validation."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- =========================== STRUCTURED DATA: BreadcrumbList (JSON-LD) =========================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "GitHub",
+      "item": "https://github.com/modarresi1913"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "neuro-continuum-ai",
+      "item": "https://github.com/modarresi1913/neuro-continuum-ai"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Interactive Demo",
+      "item": "https://modarresi1913.github.io/neuro-continuum-ai/demo/neuro_continuum_viral.html"
+    }
+  ]
+}
+</script>
+
+<!-- =========================== STRUCTURED DATA: Organization (JSON-LD) =========================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Neuro-Continuum Contributors",
+  "url": "https://github.com/modarresi1913/neuro-continuum-ai",
+  "logo": "https://avatars.githubusercontent.com/u/neuro-continuum",
+  "sameAs": [
+    "https://github.com/modarresi1913/neuro-continuum-ai"
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />

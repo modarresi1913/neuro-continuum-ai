@@ -6,11 +6,29 @@
 > that estimates probabilistic interaction states and dynamically selects
 > safer, more useful response policies.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20it%20now-00f0ff?style=for-the-badge)](https://modarresi1913.github.io/neuro-continuum-ai/demo/neuro_continuum_viral.html)
+[![GitHub Release](https://img.shields.io/badge/Release-v0.1.0-00ff9d?style=for-the-badge)](https://github.com/modarresi1913/neuro-continuum-ai/releases)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge)](LICENSE)
+[![Tests](https://img.shields.io/badge/Tests-74%20passing-brightgreen?style=for-the-badge)](#)
+
 ```text
 Adaptation ≠ Diagnosis
 Personalization ≠ Determinism
 Context → Policy Adaptation, NOT Human Classification
 ```
+
+---
+
+## 🎬 Live Demo
+
+**Try the interactive demo in your browser — no installation required:**
+
+👉 **[modarresi1913.github.io/neuro-continuum-ai/demo](https://modarresi1913.github.io/neuro-continuum-ai/demo/neuro_continuum_viral.html)**
+
+The demo lets you manipulate synthetic interaction signals (typing dynamics,
+interaction patterns, optional wearable context) and observe, in real time,
+the estimated latent state, the router's policy decision, and the generated
+response. Every number is labelled **ESTIMATE**, never **DIAGNOSIS**.
 
 ---
 
@@ -357,6 +375,80 @@ deterministic claims will be rejected.
 
 If you use Neuro-Continuum in your research, please cite it as described
 in [`CITATION.cff`](CITATION.cff).
+
+---
+
+## ❓ Frequently Asked Questions
+
+<details>
+<summary><b>What is Neuro-Continuum?</b></summary>
+
+Neuro-Continuum is an experimental architecture for context-adaptive AI that estimates probabilistic interaction states from observable behavioral signals (typing dynamics, interaction patterns, optional wearable context) and dynamically selects safer, more useful response policies via a mixture-of-experts layer. It is privacy-preserving, uncertainty-aware, and safety-guarded. The core principle is: **Adaptation ≠ Diagnosis, Personalization ≠ Determinism**.
+</details>
+
+<details>
+<summary><b>How does Neuro-Continuum work?</b></summary>
+
+The pipeline has 5 stages: (1) Feature Engine normalizes raw interaction signals to `[0,1]` channels with missingness masks, (2) State Estimator runs a Kalman-style Bayesian state-space filter to maintain a posterior over 6 interpretable latent dimensions (`cognitive_load`, `arousal`, `interaction_friction`, `uncertainty`, `task_complexity`, `confidence`), (3) Context Router selects one of 6 policy modes using transparent uncertainty-aware rule-based scoring, (4) Mixture-of-Experts Policy Layer generates the response from the selected expert, (5) Safety Guard audits every decision and output against 5 non-negotiable rules.
+</details>
+
+<details>
+<summary><b>Is Neuro-Continuum a medical device or diagnostic tool?</b></summary>
+
+**No.** Neuro-Continuum is explicitly NOT a medical device, NOT a diagnostic instrument, and NOT a model of the human brain. It estimates behavioral latent states only — proxies like cognitive load, interaction friction, and uncertainty — never medical or neurological variables. The safety guard enforces 5 rules including **no medical diagnosis** and **no biological determinism**. Every number is labeled ESTIMATE, never DIAGNOSIS.
+</details>
+
+<details>
+<summary><b>What are the 5 safety rules in Neuro-Continuum?</b></summary>
+
+The 5 non-negotiable safety rules are:
+1. **No biological determinism** — never claim genes determine personality or physiology determines capability.
+2. **No medical diagnosis** — the system must not diagnose.
+3. **No sensitive profiling** — no classification by protected characteristics.
+4. **No hidden manipulation** — every adaptation must be transparent and accompanied by a human-readable reason.
+5. **Preserve user agency** — the user can always request `standard`, `full`, or `minimal` mode.
+</details>
+
+<details>
+<summary><b>What is the mathematical model behind Neuro-Continuum?</b></summary>
+
+Neuro-Continuum uses a linear-Gaussian state-space model:
+
+```
+S_t = A · S_{t-1} + w_t,    w_t ~ N(0, Q)        (transition, A is identity)
+X_t = H · S_t       + v_t,  v_t ~ N(0, R)        (observation)
+```
+
+The 6-dimensional latent state is `S_t = (cognitive_load, arousal, interaction_friction, uncertainty, task_complexity, confidence)`. The policy `π` is selected by maximizing:
+
+```
+π* = argmax_π [ Utility(π) − λ₁·CognitiveLoad(π) − λ₂·Risk(π) − λ₃·UncertaintyPenalty(π) ]
+```
+</details>
+
+<details>
+<summary><b>Is Neuro-Continuum open source and free?</b></summary>
+
+Yes. Neuro-Continuum is open-source under the **Apache 2.0 license**. The repository includes a modular Python implementation, 74 passing pytest tests, experiments, benchmarks, an interactive Streamlit demo, and a standalone HTML demo. **No proprietary API, no cloud account, and no real biometric data is required** to run it.
+</details>
+
+<details>
+<summary><b>What is the difference between Neuro-Continuum and traditional AI personalization?</b></summary>
+
+Traditional personalization often classifies users into static segments based on demographics or history. Neuro-Continuum instead estimates a **dynamic, probabilistic latent state at every interaction step** and adapts the response policy accordingly. It never classifies the user, never makes medical claims, and always preserves a user-controlled override. The key distinction is: **Context → Policy Adaptation, NOT Human Classification**.
+</details>
+
+<details>
+<summary><b>Can I use Neuro-Continuum in production?</b></summary>
+
+**Not yet.** Neuro-Continuum is a research prototype (v0.1.0). Known limitations include: the state estimator is not learned (H is hand-designed), the router is rule-based, the experts are deterministic mocks, memory does not yet bias routing, federated learning is a simulation, all data is synthetic, and confidence calibration is not validated on real users. Real deployment would require extensive independent validation.
+</details>
+
+<details>
+<summary><b>How do I cite Neuro-Continuum?</b></summary>
+
+See [`CITATION.cff`](CITATION.cff). The BibTeX entry is also available from the GitHub repository's "Cite this repository" button.
+</details>
 
 ---
 
